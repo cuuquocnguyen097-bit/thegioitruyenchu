@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <title>Chi tiết truyện - Thế Giới Truyện Chữ</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .container-fluid > header {
+      width: 100%;
+      min-height: 140px;
+      color: white;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .container-fluid > header > .logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .container-fluid > header > .logo img {
+      border-radius: 50%;
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+    }
+
+    .container-fluid > header > .logo h1 {
+      font-size: 28px;
+      color: white;
+      margin: 0;
+      text-align: left;
+    }
+
+    .container-fluid > header > .action {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav {
+      background-color: black;
+    }
+
+    .book-cover {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    footer img {
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+    }
+
+    /* Nút quay lại đầu trang */
+    #backToTopBtn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1050;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    #backToTopBtn.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body id="top">
+
+<!-- HEADER -->
+<div class="container-fluid py-4 px-4 bg-primary text-white">
+  <header>
+    <div class="logo">
+      <img src="../logo1.jpeg" alt="Logo Thế Giới Truyện Chữ" />
+      <h1>THẾ GIỚI TRUYỆN CHỮ</h1>
+    </div>
+    <div class="action">
+      <a href="trangchu.html" class="btn btn-outline-light btn-sm"><i class="bi bi-house"></i> Trang chủ</a>
+      <a href="truyenyeuthich.html" class="btn btn-light btn-sm text-primary fw-bold"><i class="bi bi-heart-fill text-danger"></i> Yêu thích</a>
+      <a href="topluotxem.html" class="btn btn-warning btn-sm text-dark fw-bold"><i class="bi bi-star-fill"></i> Top xem</a>
+    </div>
+  </header>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-sm bg-dark navbar-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="trangchu.html"><i class="bi bi-house"></i> Trang chủ</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="topluotxem.html"><i class="bi bi-star-fill"></i> Top lượt xem</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="truyenyeuthich.html"><i class="bi bi-heart-fill"></i> Truyện được yêu thích</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="novel.html"><i class="bi bi-book-fill"></i> Novel</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Thể loại</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="trangchu.html#all">Tất Cả</a></li>
+            <li><a class="dropdown-item" href="trangchu.html#xuyen-khong">Xuyên không</a></li>
+            <li><a class="dropdown-item" href="trangchu.html#huyen-huyen">Huyền huyễn</a></li>
+            <li><a class="dropdown-item" href="trangchu.html#tay-huyen">Tây huyễn</a></li>
+            <li><a class="dropdown-item" href="trangchu.html#lich-su">Lịch Sử</a></li>
+            <li><a class="dropdown-item" href="trangchu.html#huyen-ao">Huyền Ảo</a></li>
+          </ul>
+        </li>
+      </ul>
+      <form class="d-flex ms-auto" action="timkiem.html" method="get">
+        <input class="form-control me-2" type="text" name="q" placeholder="Tìm tên truyện hoặc tác giả...">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- NỘI DUNG CHI TIẾT TRUYỆN -->
+<div class="container mt-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="trangchu.html">Trang chủ</a></li>
+      <li class="breadcrumb-item"><a href="trangchu.html" id="bcGenre">Tây huyễn</a></li>
+      <li class="breadcrumb-item active" aria-current="page" id="bcTitle">Tây Huyễn: Từ Ưng Nhân Bộ Lạc Đến Thiên Sứ Đế Quốc</li>
+    </ol>
+  </nav>
+
+  <!-- Khối thông tin chính -->
+  <div class="row g-4 mb-5">
+    <div class="col-md-4">
+      <img id="bookImg" src="../h1.jpg" alt="Ảnh bìa truyện" class="book-cover">
+    </div>
+
+    <div class="col-md-8">
+      <h2 id="bookTitle" class="fw-bold text-danger mb-2">Tây Huyễn: Từ Ưng Nhân Bộ Lạc Đến Thiên Sứ Đế Quốc</h2>
+      <p class="mb-2"><strong>Tác giả:</strong> <span id="bookAuthor">Phong Tiêu Nha</span></p>
+      <p class="mb-2"><strong>Số chương:</strong> <span id="bookChapters">1.240 chương</span></p>
+      <p class="mb-2"><strong>Thể loại:</strong> <span id="bookGenreBadges" class="badge bg-primary">Tây huyễn, Xuyên không</span></p>
+      <p class="mb-3"><strong>Trạng thái:</strong> <span id="bookStatus" class="badge bg-primary">Đang ra</span></p>
+
+      <div class="p-3 bg-light rounded border mb-3">
+        <span class="text-muted">Giá trọn bộ / Combo:</span>
+        <div class="d-flex align-items-baseline gap-2 mt-1">
+          <h3 id="bookPrice" class="text-danger fw-bold mb-0">84.000đ</h3>
+          <del id="bookOldPrice" class="text-muted">99.000đ</del>
+          <span id="bookDiscountBadge" class="badge bg-danger">-15%</span>
+        </div>
+      </div>
+
+      <p id="bookDesc" class="lh-lg">
+        Từ một bộ lạc ưng nhân nhỏ bé nơi biên thùy đầy gió cát, nhân vật chính từng bước trỗi dậy, thu phục cường giả, xây dựng thế lực và vươn lên đối đầu với cả Thiên Sứ Đế Quốc hùng mạnh.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button type="button" class="btn btn-warning fw-bold text-dark" data-bs-toggle="modal" data-bs-target="#myModal">
+          <i class="bi bi-cart-plus"></i> Thêm vào giỏ hàng
+        </button>
+        <a href="trangchu.html" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Quay lại danh sách
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phần chia cột nội dung + sidebar -->
+  <div class="row g-5">
+    <div class="col-md-8">
+      <h3 class="pb-3 mb-4 fst-italic border-bottom">Giới thiệu & Danh sách chương nổi bật</h3>
+
+      <article class="mb-4">
+        <h4>Tóm tắt nội dung</h4>
+        <p id="bookLongDesc">
+          Câu chuyện kết hợp yếu tố xây dựng thế lực, chiến thuật bộ lạc và thế giới quan kỳ ảo phương Tây. Mỗi bước tiến của nhân vật chính đều gắn liền với những trận chiến khốc liệt và sự tính toán giữa các thế lực lớn.
+        </p>
+        <blockquote id="bookQuoteBox" class="blockquote bg-light p-3 border-start border-4 border-primary rounded">
+          <p id="bookQuote" class="mb-0 fst-italic">"Kẻ yếu không có quyền lựa chọn số phận, chỉ có sức mạnh mới mở ra con đường riêng."</p>
+        </blockquote>
+      </article>
+
+      <h4 class="mb-3">Danh sách chương mẫu</h4>
+      <table class="table table-hover table-bordered">
+        <thead class="table-primary">
+          <tr>
+            <th>Chương</th>
+            <th>Tên chương</th>
+            <th>Lượt đọc</th>
+          </tr>
+        </thead>
+        <tbody id="chapterList">
+          <tr>
+            <td>Chương 1</td>
+            <td>Khởi đầu nơi bộ lạc ưng nhân</td>
+            <td>15.420</td>
+          </tr>
+          <tr>
+            <td>Chương 2</td>
+            <td>Tiếng gọi của bầu trời cao</td>
+            <td>12.890</td>
+          </tr>
+          <tr>
+            <td>Chương 3</td>
+            <td>Bước chân đầu tiên vào thế giới mới</td>
+            <td>11.310</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <nav aria-label="Pagination" class="mt-4">
+        <ul class="pagination">
+          <li class="page-item disabled"><a class="page-link" href="#">Trước</a></li>
+          <li class="page-item active"><a class="page-link" href="#">1</a></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item"><a class="page-link" href="#">Sau</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="col-md-4">
+      <div class="position-sticky" style="top: 4rem;">
+        <div class="p-4 mb-3 bg-light rounded">
+          <h4 class="fst-italic">Ghi chú đọc truyện</h4>
+          <p class="mb-0">Bạn có thể xem nhanh số chương, trạng thái cập nhật và chuyển sang các tác phẩm cùng danh mục ngay bên dưới.</p>
+        </div>
+
+        <div class="p-4">
+          <h4 class="fst-italic">Truyện cùng danh mục</h4>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="chitiet.html?id=h1">Tây Huyễn: Từ Ưng Nhân Bộ Lạc Đến Thiên Sứ Đế Quốc</a></li>
+            <li class="mb-2"><a href="chitiet.html?id=h2">Chúa Tể Những Chiếc Nhẫn</a></li>
+            <li class="mb-2"><a href="chitiet.html?id=h5">Khánh Dư Niên</a></li>
+            <li class="mb-2"><a href="chitiet.html?id=h8">Toàn Chức Pháp Sư</a></li>
+            <li class="mb-2"><a href="chitiet.html?id=h9">Đấu Phá Thương Khung</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="container">
+  <footer class="row row-cols-1 row-cols-sm-2 row-cols-md-5 py-5 my-5 border-top">
+    <div class="col mb-3">
+      <a href="#top" class="d-flex align-items-center mb-3 link-body-emphasis text-decoration-none">
+        <img src="../logo1.jpeg" alt="Thế giới tiểu thuyết" />
+      </a>
+      <p class="text-body-secondary">&copy; 2026 Thế Giới Truyện Chữ</p>
+    </div>
+
+    <div class="col mb-3"></div>
+
+    <div class="col mb-3">
+      <h5>Thể loại</h5>
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2"><a href="trangchu.html" class="nav-link p-0 text-body-secondary">Tây huyễn</a></li>
+        <li class="nav-item mb-2"><a href="trangchu.html" class="nav-link p-0 text-body-secondary">Huyền huyễn</a></li>
+        <li class="nav-item mb-2"><a href="trangchu.html" class="nav-link p-0 text-body-secondary">Xuyên không</a></li>
+        <li class="nav-item mb-2"><a href="trangchu.html" class="nav-link p-0 text-body-secondary">Tiên hiệp</a></li>
+      </ul>
+    </div>
+
+    <div class="col mb-3">
+      <h5>Khám phá</h5>
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2"><a href="topluotxem.html" class="nav-link p-0 text-body-secondary">Top lượt xem</a></li>
+        <li class="nav-item mb-2"><a href="truyenyeuthich.html" class="nav-link p-0 text-body-secondary">Truyện được yêu thích</a></li>
+        <li class="nav-item mb-2"><a href="novel.html" class="nav-link p-0 text-body-secondary">Novel</a></li>
+        <li class="nav-item mb-2"><a href="trangchu.html" class="nav-link p-0 text-body-secondary">Hoàn thành</a></li>
+      </ul>
+    </div>
+
+    <div class="col mb-3">
+      <h5>Hỗ trợ</h5>
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Trợ giúp</a></li>
+        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Chính sách bảo mật</a></li>
+        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Điều khoản dịch vụ</a></li>
+        <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Liên hệ quảng cáo</a></li>
+      </ul>
+    </div>
+  </footer>
+</div>
+
+<!-- Nút quay lại đầu trang -->
+<button type="button" id="backToTopBtn" class="btn btn-danger" title="Quay lại đầu trang" aria-label="Quay lại đầu trang">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- MODAL CĂN GIỮA MÀN HÌNH -->
+<div id="myModal" class="modal fade" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Thông báo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p id="modalMsg" class="mb-0">Đã thêm truyện vào giỏ hàng!</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const books = {
+    h1: {
+      title: "Tây Huyễn: Từ Ưng Nhân Bộ Lạc Đến Thiên Sứ Đế Quốc",
+      author: "Phong Tiêu Nha",
+      chaptersCount: "1.240 chương",
+      status: "Đang ra",
+      genre: "Tây huyễn, Xuyên không",
+      price: "84.000đ",
+      oldPrice: "99.000đ",
+      discount: "-15%",
+      img: "../h1.jpg",
+      desc: "Từ một bộ lạc ưng nhân nhỏ bé nơi biên thùy đầy gió cát, nhân vật chính từng bước trỗi dậy và vươn lên đối đầu Thiên Sứ Đế Quốc.",
+      longDesc: "Câu chuyện kết hợp yếu tố xây dựng thế lực, chiến thuật bộ lạc và thế giới quan kỳ ảo phương Tây. Từng bước phát triển bộ lạc đều gắn liền với những cuộc giao tranh khốc liệt và màn đấu trí giữa các thế lực.",
+      quote: "Kẻ yếu không có quyền lựa chọn số phận, chỉ có sức mạnh mới mở ra con đường riêng.",
+      chapters: [
+        ["Chương 1", "Khởi đầu nơi bộ lạc ưng nhân", "15.420"],
+        ["Chương 2", "Tiếng gọi của bầu trời cao", "12.890"],
+        ["Chương 3", "Bước chân đầu tiên vào thế giới mới", "11.310"]
+      ]
+    },
+    h2: {
+      title: "Chúa Tể Những Chiếc Nhẫn",
+      author: "J.R.R. Tolkien",
+      chaptersCount: "Trọn bộ (3 tập)",
+      status: "Hoàn thành",
+      genre: "Huyền huyễn, Tây huyễn",
+      price: "249.000đ",
+      oldPrice: "",
+      discount: "",
+      img: "../h2.jpg",
+      desc: "Hành trình đưa Chiếc Nhẫn Chúa tới Núi Diệt Vong tại Trung Địa đầy hiểm nguy.",
+      longDesc: "Giữa thời khắc bóng tối trỗi dậy, một nhóm đồng minh đa chủng tộc cùng gánh vác sứ mệnh phá hủy chiếc nhẫn quyền năng trước khi rơi vào tay chúa tể Sauron.",
+      quote: "Không phải mọi kẻ lang thang đều bị lạc lối.",
+      chapters: [
+        ["Chương 1", "Buổi tiệc được mong chờ từ lâu", "24.100"],
+        ["Chương 2", "Bóng tối của quá khứ", "19.540"],
+        ["Chương 3", "Ba người cùng lên đường", "17.820"]
+      ]
+    },
+    h3: {
+      title: "The Witcher – Thợ Săn Quái Vật",
+      author: "Andrzej Sapkowski",
+      chaptersCount: "Trọn bộ (8 tập)",
+      status: "Hoàn thành",
+      genre: "Huyền ảo",
+      price: "289.000đ",
+      oldPrice: "",
+      discount: "",
+      img: "../h3.jpg",
+      desc: "Theo chân Geralt of Rivia - thợ săn quái vật biến dị giữa thế giới đầy xung đột và ma thuật.",
+      longDesc: "Geralt đi qua những vùng đất bị chia cắt bởi chiến tranh, định kiến và những sinh vật kỳ dị, nơi ranh giới giữa quái vật và con người đôi khi rất mong manh.",
+      quote: "Ác quỷ vẫn là ác quỷ. Ít nhất thì chúng ta cũng biết rõ điều đó.",
+      chapters: [
+        ["Chương 1", "Thợ săn trên con đường mòn", "14.200"],
+        ["Chương 2", "Lời nguyền trong màn đêm", "11.980"],
+        ["Chương 3", "Ngã rẽ của định mệnh", "10.650"]
+      ]
+    },
+    h4: {
+      title: "Harry Potter",
+      author: "J.K. Rowling",
+      chaptersCount: "Trọn bộ (7 tập)",
+      status: "Hoàn thành",
+      genre: "Huyền ảo",
+      price: "319.000đ",
+      oldPrice: "399.000đ",
+      discount: "-20%",
+      img: "../h4.jpg",
+      desc: "Câu chuyện về cậu bé phù thủy Harry Potter tại ngôi trường phép thuật Hogwarts.",
+      longDesc: "Từ căn gầm cầu thang nhỏ bé, Harry bước vào thế giới phù thủy đầy màu sắc, kết bạn với Ron và Hermione và đối mặt với những bí mật ẩn giấu quanh mình.",
+      quote: "Chính những lựa chọn của chúng ta mới cho thấy con người thật của ta.",
+      chapters: [
+        ["Chương 1", "Cậu bé sống sót", "28.900"],
+        ["Chương 2", "Tấm kính ô cửa sổ biến mất", "22.410"],
+        ["Chương 3", "Những bức thư từ nơi không ai biết", "20.150"]
+      ]
+    },
+    h5: {
+      title: "Khánh Dư Niên",
+      author: "Miêu Nị",
+      chaptersCount: "629 chương",
+      status: "Hoàn thành",
+      genre: "Lịch sử, Xuyên không",
+      price: "69.000đ",
+      oldPrice: "99.000đ",
+      discount: "-30%",
+      img: "../h5.jpg",
+      desc: "Phạm Nhàn lớn lên với ký ức hiện đại, từng bước bước vào vòng xoáy quyền mưu triều đình.",
+      longDesc: "Sống ở vùng ven biển yên bình suốt tuổi thơ, Phạm Nhàn vào kinh thành và dần khám phá thân phận thật sự cùng những âm mưu chồng chéo đằng sau.",
+      quote: "Dù thế giới này có nhiều toan tính, ta vẫn muốn giữ lấy phần chân thật của riêng mình.",
+      chapters: [
+        ["Chương 1", "Thiếu niên nơi vùng biển Đạm Châu", "18.730"],
+        ["Chương 2", "Bí mật thân thế", "16.200"],
+        ["Chương 3", "Ngày lên kinh thành", "14.890"]
+      ]
+    },
+    h6: {
+      title: "Đường Chuyên",
+      author: "Kiết Dữ 2",
+      chaptersCount: "1.015 chương",
+      status: "Hoàn thành",
+      genre: "Lịch sử, Xuyên không",
+      price: "75.000đ",
+      oldPrice: "95.000đ",
+      discount: "-21%",
+      img: "../h6.jpg",
+      desc: "Một thanh niên hiện đại xuyên về thời nhà Đường, dùng kiến thức và sự nhanh nhạy tạo dựng cơ nghiệp.",
+      longDesc: "Vượt thời gian trở về Đại Đường thịnh thế, nhân vật chính vừa thích nghi với quy tắc cổ đại vừa vận dụng tư duy hiện đại để trụ vững giữa biến động.",
+      quote: "Sống ở thời đại nào cũng cần biết tiến biết lùi đúng lúc.",
+      chapters: [
+        ["Chương 1", "Giấc mơ xuyên qua Đại Đường", "13.600"],
+        ["Chương 2", "Bước chân đầu tiên ở Trường An", "11.450"],
+        ["Chương 3", "Ván cờ mới bắt đầu", "9.980"]
+      ]
+    },
+    h7: {
+      title: "Tần Lại",
+      author: "Nguyệt Quan",
+      chaptersCount: "760 chương",
+      status: "Hoàn thành",
+      genre: "Lịch sử, Xuyên không",
+      price: "115.000đ",
+      oldPrice: "",
+      discount: "",
+      img: "../h7.jpg",
+      desc: "Hành trình sống và chiến đấu trong thời kỳ biến động lịch sử hào hùng.",
+      longDesc: "Đặt chân vào thời kỳ chiến loạn và biến chuyển lớn của lịch sử, nhân vật chính phải chiến đấu vì sinh tồn, danh dự và những người bên cạnh.",
+      quote: "Giữa loạn thế, giữ được bản tâm là điều khó nhất.",
+      chapters: [
+        ["Chương 1", "Khói lửa thời loạn", "12.540"],
+        ["Chương 2", "Thử thách sinh tồn", "10.820"],
+        ["Chương 3", "Đứng lên giữa phong ba", "9.410"]
+      ]
+    },
+    h8: {
+      title: "Toàn Chức Pháp Sư",
+      author: "Hồ Điệp Lam",
+      chaptersCount: "3.196 chương",
+      status: "Hoàn thành",
+      genre: "Huyền huyễn",
+      price: "109.000đ",
+      oldPrice: "",
+      discount: "",
+      img: "../h8.jpg",
+      desc: "Mạc Phàm tỉnh dậy trong thế giới đề cao ma pháp, nơi khoa học lùi lại phía sau sức mạnh nguyên tố.",
+      longDesc: "Từ một học sinh bình thường ở thế giới cũ, Mạc Phàm bước vào học viện ma pháp với song hệ nguyên tố hiếm gặp và hành trình rèn luyện không ngừng.",
+      quote: "Ma pháp không chỉ là sức mạnh, mà còn là ý chí không khuất phục.",
+      chapters: [
+        ["Chương 1", "Thế giới ma pháp quen mà lạ", "21.300"],
+        ["Chương 2", "Thức tỉnh nguyên tố", "18.120"],
+        ["Chương 3", "Bước vào giảng đường ma pháp", "15.900"]
+      ]
+    },
+    h9: {
+      title: "Đấu Phá Thương Khung",
+      author: "Thiên Tàm Thổ Đậu",
+      chaptersCount: "1.646 chương",
+      status: "Hoàn thành",
+      genre: "Huyền huyễn",
+      price: "89.000đ",
+      oldPrice: "119.000đ",
+      discount: "-25%",
+      img: "../h9.jpg",
+      desc: "Tiêu Viêm từ thiên tài rớt đài quyết tâm lấy lại danh dự và bước lên đỉnh cao Đấu Khí.",
+      longDesc: "Ba năm đánh mất tu vi chịu bao lời gièm pha, Tiêu Viêm gặp được Dược Lão và bắt đầu con đường luyện đan, tu luyện đầy gian nan để vươn tới đỉnh cao.",
+      quote: "Ba mươi năm Hà Đông, ba mươi năm Hà Tây, đừng chê thiếu niên nghèo.",
+      chapters: [
+        ["Chương 1", "Thiên tài suy sụp", "26.400"],
+        ["Chương 2", "Đấu Khí đại lục", "22.150"],
+        ["Chương 3", "Chiếc nhẫn kỳ lạ", "19.870"]
+      ]
+    },
+    h10: {
+      title: "Võ Động Càn Khôn",
+      author: "Thiên Tàm Thổ Đậu",
+      chaptersCount: "1.307 chương",
+      status: "Hoàn thành",
+      genre: "Huyền huyễn",
+      price: "95.000đ",
+      oldPrice: "",
+      discount: "",
+      img: "../h10.jpg",
+      desc: "Lâm Động tình cờ có được Thạch Phù thần bí, từng bước rèn luyện võ đạo để bảo vệ gia đình và thiên hạ.",
+      longDesc: "Xuất thân từ một tiểu gia tộc nơi trấn nhỏ, Lâm Động nhờ nỗ lực khổ luyện và cơ duyên từ Thạch Phù mà từng bước phá vỡ giới hạn của bản thân.",
+      quote: "Đường võ đạo không có đường tắt, chỉ có bước từng bước vững chắc.",
+      chapters: [
+        ["Chương 1", "Thiếu niên Lâm Động", "20.500"],
+        ["Chương 2", "Thạch Phù bí ẩn", "17.340"],
+        ["Chương 3", "Khởi đầu con đường võ đạo", "15.120"]
+      ]
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const bookId = params.get("id") || "h1";
+  const current = books[bookId] || books.h1;
+
+  document.title = current.title + " - Thế Giới Truyện Chữ";
+  document.getElementById("bookImg").src = current.img;
+  document.getElementById("bookImg").alt = current.title;
+  document.getElementById("bookTitle").textContent = current.title;
+  document.getElementById("bcTitle").textContent = current.title;
+  document.getElementById("bcGenre").textContent = current.genre.split(",")[0].trim();
+  document.getElementById("bookAuthor").textContent = current.author;
+  document.getElementById("bookChapters").textContent = current.chaptersCount;
+  document.getElementById("bookGenreBadges").textContent = current.genre;
+  document.getElementById("bookPrice").textContent = current.price;
+  document.getElementById("bookDesc").textContent = current.desc;
+  document.getElementById("bookLongDesc").textContent = current.longDesc;
+  document.getElementById("bookQuote").textContent = '"' + current.quote + '"';
+  document.getElementById("modalMsg").textContent = 'Đã thêm "' + current.title + '" vào giỏ hàng!';
+
+  const oldPriceEl = document.getElementById("bookOldPrice");
+  const discountBadgeEl = document.getElementById("bookDiscountBadge");
+  if (current.oldPrice) {
+    oldPriceEl.textContent = current.oldPrice;
+    oldPriceEl.classList.remove("d-none");
+  } else {
+    oldPriceEl.classList.add("d-none");
+  }
+
+  if (current.discount) {
+    discountBadgeEl.textContent = current.discount;
+    discountBadgeEl.classList.remove("d-none");
+  } else {
+    discountBadgeEl.classList.add("d-none");
+  }
+
+  const statusEl = document.getElementById("bookStatus");
+  statusEl.textContent = current.status;
+  statusEl.className = "badge " + (current.status === "Đang ra" ? "bg-primary" : "bg-success");
+
+  const chapterBody = document.getElementById("chapterList");
+  chapterBody.innerHTML = current.chapters
+    .map(([chap, name, views]) => `<tr><td>${chap}</td><td>${name}</td><td>${views}</td></tr>`)
+    .join("");
+
+  // Nút quay lại đầu trang
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  window.addEventListener('scroll', () => {
+    backToTopBtn.classList.toggle('show', window.scrollY > 250);
+  });
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+</script>
+
+</body>
+</html>
